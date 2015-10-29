@@ -27,7 +27,7 @@ GitHub上有一个开源项目[```androidmvp```](https://github.com/antoniolg/an
 
 ```java
 public interface IDelegate {
-    void create(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState);
+    void create(LayoutInflater i, ViewGroup v, Bundle b);
     View getRootView();
 }
 ```
@@ -91,7 +91,7 @@ viewDelegate.setOnClickListener(listener, R.id.button1, R.id.button2, R.id.butto
 ```
 
 ##使用TheMVP的简单Demo
-* 完整的Demo源码已经提交在了项目中，你可以在这里查看https://github.com/kymjs/TheMVP，运行名为demo的module。    
+* 完整的Demo源码已经提交在了项目中，你可以在[这里查看](https://github.com/kymjs/TheMVP)，运行名为demo的module。    
 这里仅取一个简单的示例。首先是View层的实现    
 ```java
 public class SimpleDelegate extends AppDelegate {
@@ -120,8 +120,7 @@ public class SimpleDelegate extends AppDelegate {
 /**
  * 在这里做业务逻辑操作，通过viewDelegate操作View层控件
  */
-public class SimpleActivity extends ActivityPresenter<SimpleDelegate> implements View
-        .OnClickListener {
+public class SimpleActivity extends ActivityPresenter<SimpleDelegate> implements OnClickListener {
 
     @Override
     protected Class<SimpleDelegate> getDelegateClass() {
@@ -149,5 +148,5 @@ public class SimpleActivity extends ActivityPresenter<SimpleDelegate> implements
 ```
 
 ##参考文章
-[《MVC, MVP, MVVM比较以及区别》](http://www.cnblogs.com/JustRun1983/p/3727560.html)作者[Justrun](http://weibo.com/1439307110/profile?s=6cm7D0)
-[android实现MVP的新思路](https://github.com/bboyfeiyu/android-tech-frontier/tree/master/androidweekly/%E4%B8%80%E7%A7%8D%E5%9C%A8android%E4%B8%AD%E5%AE%9E%E7%8E%B0MVP%E6%A8%A1%E5%BC%8F%E7%9A%84%E6%96%B0%E6%80%9D%E8%B7%AF)    
+[《MVC, MVP, MVVM比较以及区别》](http://www.cnblogs.com/JustRun1983/p/3727560.html)作者[Justrun](http://weibo.com/1439307110/profile?s=6cm7D0)    
+[android实现MVP的新思路](https://github.com/bboyfeiyu/android-tech-frontier/tree/master/androidweekly/%E4%B8%80%E7%A7%8D%E5%9C%A8android%E4%B8%AD%E5%AE%9E%E7%8E%B0MVP%E6%A8%A1%E5%BC%8F%E7%9A%84%E6%96%B0%E6%80%9D%E8%B7%AF)译者[FTExplore](https://github.com/FTExplore)    
