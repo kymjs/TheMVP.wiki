@@ -33,6 +33,32 @@ protected void onCreate(Bundle savedInstanceState) {
 
 ##让MVP变得好用
 
+####注解初始化控件 
+你可以使用 ```Butterknife```(其他类似请自行查看相关方法) ，只需要在Presenter(也就是Activity)的 ```bindEvenListener()``` 方法中，或者在ViewDelegate的 ```initWidget()``` 方法中加入：  
+
+```java
+ButterKnife.bind(this,viewDelegate.getRootView());  
+```
+
+不过我建议还是算了吧，因为比起我们默认的IOC方案，注解式绑定也太麻烦了吧：通过定义findViewById()泛型类类型返回值，实现控件依赖倒置。    
+
+```java
+protected final SparseArray<View> mViews = new SparseArray<View>();  
+
+public <T extends View> T bindView(int id) {
+    T view = (T) mViews.get(id);
+    if (view == null) {
+        view = (T) rootView.findViewById(id);
+        mViews.put(id, view);
+    }
+    return view;
+}
+
+public <T extends View> T get(int id) {
+    return (T) bindView(id);
+}
+```
+
 ####使用泛型解耦
 现在我们是实现了View与Presenter的解耦，在onCreate中包含了一个接口对象来实现我们固定的一些必须方法。但是又引入了问题：一些特定方法没办法引用了。比如某个界面的设值、控件的修改显示逻辑对Presenter层的接口，接口对象必须强转成具体子类才能调用。     
 解决办法：可以通过泛型来解决直接引用具体对象的问题。比如我们可以在子类定义以后确定一个Presenter中所引用的Delegate的具体类型。例如： 
