@@ -4,7 +4,7 @@
 
 ##TheMVP原理介绍
 TheMVP使用Activity作为Presenter层来处理代码逻辑，通过让Activity包含一个ViewDelegate对象来间接操作View层对外提供的方法，从而做到完全解耦视图层。如下图：    
-![TheMVP架构图](http://kymjs.com/images/blog_image/20151029_1.png)     
+![TheMVP架构图](https://kymjs.com/qiniu/images/blog_image/20151029_1.png)     
 
 ##TheMVP代码说明
 要将Activity作为Presenter来写，需要让View变得可复用，必须解决的一个问题就是setContentView()如何调用，因为它是Activity(Fragment有类似)的方法。      
